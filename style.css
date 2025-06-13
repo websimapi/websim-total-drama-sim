@@ -1,0 +1,299 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Roboto:wght@400;700&display=swap');
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f0f8ff;
+    background-image: url(island_background.png);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#root {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(2px) brightness(0.9);
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1200px;
+    height: 100%;
+    max-height: 800px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 5px solid #8B4513;
+}
+
+header {
+    padding: 10px 20px;
+    background-color: #D2691E;
+    text-align: center;
+    border-bottom: 5px solid #8B4513;
+    position: relative;
+}
+
+header img.logo {
+    height: 60px;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5));
+}
+
+.winner-gallery-toggle {
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    background-color: #FFD700;
+    color: #8B4513;
+    border: 2px solid #8B4513;
+    border-radius: 10px;
+    padding: 8px 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+.game-area {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.2);
+    border-radius: 15px;
+    padding: 20px;
+    gap: 20px;
+}
+
+.sidebar {
+    width: 300px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: 3px solid #A0522D;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar h3 {
+    text-align: center;
+    margin: 0 0 10px 0;
+    color: #8B4513;
+    font-family: 'Bangers', cursive;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+.player-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.player-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FFF8DC;
+    padding: 8px;
+    border-radius: 8px;
+    border: 2px solid #DEB887;
+    transition: all 0.3s ease;
+}
+
+.player-card.eliminated {
+    opacity: 0.5;
+    background: #d3d3d3;
+    text-decoration: line-through;
+    filter: grayscale(1);
+}
+
+.player-card.spectator {
+    background: #E0FFFF;
+}
+
+.player-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #8B4513;
+}
+
+.player-name {
+    font-weight: bold;
+    flex-grow: 1;
+}
+
+.host-dialogue {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 20px;
+}
+
+.host-avatar {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+}
+
+.dialogue-box {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    border: 3px solid #D2691E;
+    position: relative;
+    flex-grow: 1;
+    box-shadow: 3px 3px 8px rgba(0,0,0,0.15);
+}
+
+.dialogue-box::before {
+    content: '';
+    position: absolute;
+    left: -15px;
+    top: 20px;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 15px solid #D2691E;
+}
+
+.host-name {
+    font-family: 'Bangers', cursive;
+    font-size: 24px;
+    color: #D2691E;
+    margin: 0 0 5px 0;
+}
+
+.dialogue-text {
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.lobby-view, .game-over-view {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.lobby-view h2, .game-over-view h2 {
+    font-family: 'Bangers', cursive;
+    font-size: 48px;
+    color: #8B4513;
+    margin: 0;
+    text-shadow: 2px 2px #FFD700;
+}
+
+.lobby-view p, .game-over-view p {
+    font-size: 18px;
+    max-width: 500px;
+}
+
+.timer {
+    font-family: 'Bangers', cursive;
+    font-size: 72px;
+    color: #D2691E;
+}
+
+.add-time-btn {
+    background-color: #32CD32;
+    color: white;
+    border: 3px solid #228B22;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+.add-time-btn:disabled {
+    background-color: #999;
+    border-color: #666;
+    cursor: not-allowed;
+}
+
+.campfire-img {
+    width: 250px;
+    height: auto;
+    filter: drop-shadow(0 5px 15px rgba(255,165,0,0.4));
+}
+
+.winner-gallery {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.winner-gallery-content {
+    background: #FFF8DC;
+    padding: 30px;
+    border-radius: 20px;
+    border: 5px solid #8B4513;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+    text-align: center;
+}
+.winner-gallery-content h2 {
+    font-family: 'Bangers', cursive;
+    font-size: 36px;
+    color: #8B4513;
+}
+.winner-gallery-content ul {
+    list-style: none;
+    padding: 0;
+}
+.winner-gallery-content li {
+    background: white;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 2px solid #DEB887;
+}
+
+.loading {
+    font-family: 'Bangers', cursive;
+    font-size: 40px;
+    color: white;
+    text-shadow: 2px 2px #000;
+}
+
