@@ -7,9 +7,9 @@ const App = () => {
     const [initialized, setInitialized] = useState(false);
     
     // Subscribe to room state and presence
-    const roomState = useSyncExternalStore(room.subscribeRoomState, () => room.roomState);
-    const presence = useSyncExternalStore(room.subscribePresence, () => room.presence);
-    const peers = useSyncExternalStore(room.subscribePeers, () => room.peers);
+    const roomState = useSyncExternalStore(cb => room.subscribeRoomState(cb), () => room.roomState);
+    const presence = useSyncExternalStore(cb => room.subscribePresence(cb), () => room.presence);
+    const peers = useSyncExternalStore(cb => room.subscribePresence(cb), () => room.peers);
 
     const { gameState, players, timer, host, extendedTime, leaderId } = roomState || {};
     const me = players?.[room.clientId];
@@ -296,9 +296,10 @@ const PlayerCard = ({ player }) => {
 };
 
 const WinnerGallery = ({ onClose }) => {
+    const winnersCollection = useMemo(() => room.collection('winners_v1'), []);
     const winners = useSyncExternalStore(
-        room.collection('winners_v1').subscribe,
-        room.collection('winners_v1').getList
+        (callback) => winnersCollection.subscribe(callback),
+        () => winnersCollection.getList()
     ) || [];
 
     return (
