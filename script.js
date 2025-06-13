@@ -7,9 +7,9 @@ const App = () => {
     const [initialized, setInitialized] = useState(false);
     
     // Subscribe to room state and presence
-    const roomState = useSyncExternalStore(room.subscribeRoomState, room.getRoomState);
-    const presence = useSyncExternalStore(room.subscribePresence, room.getPresence);
-    const peers = useSyncExternalStore(room.subscribePeers, room.getPeers);
+    const roomState = useSyncExternalStore(room.subscribeRoomState, () => room.roomState);
+    const presence = useSyncExternalStore(room.subscribePresence, () => room.presence);
+    const peers = useSyncExternalStore(room.subscribePeers, () => room.peers);
 
     const { gameState, players, timer, host, extendedTime, leaderId } = roomState || {};
     const me = players?.[room.clientId];
@@ -19,7 +19,7 @@ const App = () => {
     useEffect(() => {
         const init = async () => {
             await room.initialize();
-            const initialRoomState = room.getRoomState();
+            const initialRoomState = room.roomState;
             const { username, avatarUrl } = await window.websim.getCurrentUser();
 
             let myStatus = 'contestant';
@@ -108,7 +108,7 @@ const App = () => {
         }
 
         const interval = setInterval(() => {
-            room.updateRoomState({ timer: room.getRoomState().timer - 1 });
+            room.updateRoomState({ timer: room.roomState.timer - 1 });
         }, 1000);
 
         return () => clearInterval(interval);
@@ -119,7 +119,7 @@ const App = () => {
         const handleMessage = (event) => {
             if (isLeader && event.data.type === 'ADD_TIME') {
                 const { fromClientId } = event.data;
-                const currentRoomState = room.getRoomState();
+                const currentRoomState = room.roomState;
                 if (!currentRoomState.extendedTime[fromClientId]) {
                     room.updateRoomState({
                         timer: currentRoomState.timer + 10,
@@ -321,4 +321,3 @@ const WinnerGallery = ({ onClose }) => {
 };
 
 ReactDOM.render(<App />, document.getElementById('root'));
-
