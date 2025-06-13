@@ -164,11 +164,11 @@ const App = () => {
         }
     };
     
+    const sortedPlayers = useMemo(() => Object.values(players || {}).sort((a,b) => a.username.localeCompare(b.username)), [players]);
+
     if (!initialized || !me) {
         return <div className="loading">Entering the island...</div>;
     }
-    
-    const sortedPlayers = useMemo(() => Object.values(players || {}).sort((a,b) => a.username.localeCompare(b.username)), [players]);
 
     const renderGameContent = () => {
         if (me.status === 'spectator' && gameState !== 'LOBBY' && gameState !== 'GAME_OVER') {
